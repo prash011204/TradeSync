@@ -136,6 +136,18 @@ router.post("/fetch-trades", async (req, res) => {
             state.lastTimestamp
         );
 
+
+        // Notify frontend when a pull is accepted
+        if (result.status === 202) {
+
+            const io = req.app.get("io");
+
+            io.emit("pull:started", result.data);
+
+            console.log("Socket event emitted: pull:started");
+
+        }
+
         res.status(result.status).json(result.data);
 
     } catch (error) {
@@ -337,6 +349,27 @@ router.post("/bse/callback", async (req, res) => {
         console.log("Total records:", totalTrades);
 
         console.log("--------------------------------");
+
+        // Notify frontend about newly stored trades
+        const io = req.app.get("io");
+
+        io.emit("trades:updated", {
+
+            jobId: jobId,
+
+            status: "completed",
+
+            received: trades.length,
+
+            inserted: result.upsertedCount,
+
+            totalTrades: totalTrades,
+
+            lastTimestamp: state.lastTimestamp
+
+        });
+
+        console.log("Socket event emitted: trades:updated");
 
         // Confirm successful storage to Mock BSE
         res.status(200).json({
