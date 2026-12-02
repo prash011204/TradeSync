@@ -1,0 +1,796 @@
+/* ========================================
+   1. APPLICATION LAYOUT
+======================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   2. HEADER
+======================================== */
+
+.header {
+    width: 100%;
+    background: #ffffff;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    background: #142b45;
+    color: #ffffff;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #142b45;
+    letter-spacing: -0.6px;
+}
+
+.brand p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.connected {
+    background: #16a34a;
+    box-shadow: 0 0 0 3px #dcfce7;
+}
+
+.disconnected {
+    background: #dc2626;
+    box-shadow: 0 0 0 3px #fee2e2;
+}
+
+
+/* ========================================
+   3. TAB NAVIGATION
+======================================== */
+
+.navigation {
+    display: flex;
+    gap: 28px;
+    padding: 0 40px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 18px 10px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-tab:hover {
+    color: #142b45;
+}
+
+.nav-tab.active {
+    color: #142b45;
+    border-bottom-color: #142b45;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   4. DASHBOARD LAYOUT
+======================================== */
+
+.dashboard {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px 40px;
+    flex: 1;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.dashboard-heading h2 {
+    color: #142b45;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   5. BUTTONS
+======================================== */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 18px;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.primary-button {
+    color: #ffffff;
+    background: #142b45;
+    border: 1px solid #142b45;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #244567;
+}
+
+.secondary-button {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #dbe2ea;
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+
+/* ========================================
+   6. SUMMARY CARDS
+======================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.card-heading svg {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.summary-card h2 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+
+    color: #142b45;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.summary-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Status colors */
+
+.summary-card .status-idle,
+.summary-card .status-completed {
+    color: #15803d;
+}
+
+.summary-card .status-processing,
+.summary-card .status-delivering {
+    color: #b45309;
+}
+
+.summary-card .status-failed,
+.summary-card .status-recovery_required {
+    color: #b91c1c;
+}
+
+.summary-card .status-unknown,
+.summary-card .status-loading {
+    color: #64748b;
+}
+
+
+/* ========================================
+   7. PROCESSING STATUS
+======================================== */
+
+.processing-banner {
+    background: #fffbeb;
+    color: #92400e;
+
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.processing-heading,
+.processing-footer,
+.inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.processing-heading,
+.processing-footer {
+    justify-content: space-between;
+}
+
+.processing-heading strong {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+}
+
+.processing-banner p {
+    margin: 12px 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.processing-footer {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #fde68a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #d97706;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+
+/* ========================================
+   8. NOTIFICATIONS
+======================================== */
+
+.success-banner,
+.error-banner,
+.warning-banner {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 15px 18px;
+    margin-bottom: 22px;
+
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.success-banner svg,
+.error-banner svg {
+    flex-shrink: 0;
+}
+
+.success-banner {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.error-banner {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.warning-banner {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+
+/* ========================================
+   9. TRADE TABLE CONTAINER
+======================================== */
+
+.table-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 23px 24px;
+}
+
+.table-heading h3 {
+    color: #142b45;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.table-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+
+/* ========================================
+   10. TRADE TABLE
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.trade-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.trade-table thead {
+    background: #f8fafc;
+}
+
+.trade-table th {
+    padding: 16px 22px;
+
+    color: #64748b;
+    text-align: left;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.trade-table td {
+    padding: 16px 22px;
+
+    color: #334155;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.trade-table tbody tr:nth-child(even) {
+    background: #fcfdfe;
+}
+
+.trade-table tbody tr:hover {
+    background: #f0f5fa;
+}
+
+.trade-table th:nth-child(4),
+.trade-table th:nth-child(5),
+.trade-table td:nth-child(4),
+.trade-table td:nth-child(5) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Trade identifier */
+
+.trade-id {
+    display: inline-block;
+    max-width: 190px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    vertical-align: middle;
+
+    color: #64748b;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+
+    cursor: help;
+}
+
+
+/* Stock symbol */
+
+.trade-table .stock-symbol {
+    color: #142b45;
+    font-weight: 600;
+}
+
+
+/* Empty and loading states */
+
+.trade-table .empty-table {
+    height: 150px;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* ========================================
+   11. PAGINATION
+======================================== */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 20px 24px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #142b45;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.pagination-buttons span {
+    padding: 0 8px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   12. ADVANCED DASHBOARD PLACEHOLDER
+======================================== */
+
+.coming-soon {
+    min-height: 450px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+    padding: 35px;
+
+    text-align: center;
+    color: #142b45;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.coming-soon svg {
+    color: #315c85;
+}
+
+.coming-soon h2 {
+    font-size: 26px;
+}
+
+.coming-soon p {
+    max-width: 450px;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.coming-soon span {
+    background: #f1f5f9;
+    color: #475569;
+
+    padding: 8px 18px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   13. FOOTER
+======================================== */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 20px 40px;
+
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   14. LOADING ANIMATION
+======================================== */
+
+.spin {
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   15. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .header,
+    .navigation,
+    .dashboard,
+    .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .summary-grid {
+        gap: 14px;
+    }
+
+    .summary-card {
+        padding: 18px;
+    }
+
+    .summary-card h2 {
+        font-size: 24px;
+    }
+
+    .trade-table th,
+    .trade-table td {
+        padding: 14px 17px;
+    }
+}
+
+
+/* ========================================
+   16. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    .header,
+    .navigation,
+    .dashboard,
+    .footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 14px;
+        overflow-x: auto;
+    }
+
+    .nav-tab {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 15px 5px;
+    }
+
+    .dashboard {
+        padding-top: 24px;
+    }
+
+    .dashboard-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-heading .primary-button {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card h2 {
+        font-size: 26px;
+    }
+
+    .processing-heading {
+        flex-wrap: wrap;
+    }
+
+    .processing-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-heading {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 12px;
+    }
+
+    .pagination-buttons {
+        gap: 7px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .coming-soon {
+        min-height: 350px;
+        padding: 25px;
+    }
+}
+
+
+/* ========================================
+   17. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
