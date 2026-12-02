@@ -8,6 +8,7 @@ const { Server } = require("socket.io");
 const connectDB = require("./config/db");
 const Trade = require("./models/Trade");
 const tradeRoutes = require("./routes/tradeRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 
 const app = express();
 
@@ -57,6 +58,7 @@ app.use(express.json({ limit: "5mb" }));
 // Register API routes
 app.use("/api", tradeRoutes);
 
+app.use("/api/analytics", analyticsRoutes);
 
 // Start backend server
 async function startServer() {

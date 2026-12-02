@@ -11,26 +11,63 @@ async function request(endpoint, options = {}) {
     const data = await response.json();
 
     if (!response.ok) {
+
         throw new Error(
             data.message || "Something went wrong"
         );
+
     }
 
     return data;
 }
 
 
-// Retrieve stored trades
-export function getTrades(page = 1, limit = 25) {
+// Build query parameters
+function buildQuery(filters = {}) {
 
-    return request(
-        `/trades?page=${page}&limit=${limit}`
-    );
+    const params = new URLSearchParams();
+
+    for (const [key, value] of Object.entries(filters)) {
+
+        if (
+            value !== undefined &&
+            value !== null &&
+            value !== "" &&
+            value !== "all"
+        ) {
+            params.set(key, value);
+        }
+
+    }
+
+    const query = params.toString();
+
+    return query ? `?${query}` : "";
 
 }
 
 
-// Initiate new trade pull
+// =================================
+// Existing Core Dashboard APIs
+// =================================
+
+export function getTrades(
+    page = 1,
+    limit = 25,
+    filters = {}
+) {
+
+    const query = buildQuery({
+        ...filters,
+        page,
+        limit
+    });
+
+    return request(`/trades${query}`);
+
+}
+
+
 export function fetchTrades() {
 
     return request("/fetch-trades", {
@@ -40,9 +77,48 @@ export function fetchTrades() {
 }
 
 
-// Retrieve current processing status
 export function getPullStatus() {
 
     return request("/status");
+
+}
+
+
+// =================================
+// Advanced Dashboard APIs
+// =================================
+
+export function getAnalyticsSummary(filters = {}) {
+
+    return request(
+        `/analytics/summary${buildQuery(filters)}`
+    );
+
+}
+
+
+export function getAnalyticsTrends(filters = {}) {
+
+    return request(
+        `/analytics/trends${buildQuery(filters)}`
+    );
+
+}
+
+
+export function getAnalyticsSymbols(filters = {}) {
+
+    return request(
+        `/analytics/symbols${buildQuery(filters)}`
+    );
+
+}
+
+
+export function getAnalyticsFilters(filters = {}) {
+
+    return request(
+        `/analytics/filters${buildQuery(filters)}`
+    );
 
 }

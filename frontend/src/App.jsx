@@ -13,8 +13,13 @@ import socket from "./services/socket";
 
 import "./App.css";
 
+
 function App() {
+
+  // ----------------------------------
   // Application states
+  // ----------------------------------
+
   const [activeTab, setActiveTab] = useState("core");
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -33,76 +38,103 @@ function App() {
     lastTimestamp: null,
   });
 
+
   // Prevent outdated API responses
   const tradeRequestId = useRef(0);
   const statusRequestId = useRef(0);
   const requestInProgress = useRef(false);
+
 
   // ----------------------------------
   // Retrieve trade records
   // ----------------------------------
 
   const loadTrades = useCallback((page = 1) => {
+
     const requestId = ++tradeRequestId.current;
 
     return getTrades(page)
+
       .then((result) => {
+
         if (requestId === tradeRequestId.current) {
           setData(result);
         }
+
       })
 
       .catch((err) => {
+
         if (requestId === tradeRequestId.current) {
           setError(err.message);
         }
+
       })
 
       .finally(() => {
+
         if (requestId === tradeRequestId.current) {
           setLoading(false);
         }
+
       });
+
   }, []);
+
 
   // ----------------------------------
   // Retrieve current pull status
   // ----------------------------------
+
   const loadStatus = useCallback(() => {
+
     const requestId = ++statusRequestId.current;
 
     return getPullStatus()
+
       .then((result) => {
+
         if (requestId === statusRequestId.current) {
           setJob(result);
         }
+
       })
 
       .catch((err) => {
+
         if (requestId === statusRequestId.current) {
+
           setJob({
             status: "unknown",
           });
 
           setError(err.message);
+
         }
+
       });
+
   }, []);
+
 
   // ----------------------------------
   // Invalidate pending API responses
   // ----------------------------------
 
   const invalidateRequests = useCallback(() => {
+
     tradeRequestId.current++;
     statusRequestId.current++;
+
   }, []);
+
 
   // ----------------------------------
   // Initiate a new trade pull
   // ----------------------------------
 
   async function handleFetchTrades() {
+
     if (requestInProgress.current) return;
 
     requestInProgress.current = true;
@@ -113,51 +145,68 @@ function App() {
     const requestId = ++statusRequestId.current;
 
     try {
+
       const result = await fetchTrades();
 
       if (requestId === statusRequestId.current) {
         setJob(result);
       }
+
     } catch (err) {
+
       setError(err.message);
 
       await loadStatus();
+
     } finally {
+
       setRequesting(false);
+
       requestInProgress.current = false;
+
     }
+
   }
 
+
   // ----------------------------------
-  // Pagination
+  // Core Dashboard pagination
   // ----------------------------------
 
   function handlePageChange(page) {
+
     setLoading(true);
     setError("");
 
     loadTrades(page);
+
   }
+
 
   // ----------------------------------
   // Manual data refresh
   // ----------------------------------
 
   function handleRefresh() {
+
     setError("");
     setLoading(true);
 
     loadTrades(1);
     loadStatus();
+
   }
+
 
   // ----------------------------------
   // Socket.IO integration
   // ----------------------------------
 
   useEffect(() => {
+
     // Connected or reconnected
     function onConnect() {
+
       setConnected(true);
       setError("");
       setLoading(true);
@@ -166,31 +215,43 @@ function App() {
 
       loadTrades(1);
       loadStatus();
+
     }
+
 
     // Disconnected
     function onDisconnect() {
+
       setConnected(false);
 
       console.log("Socket disconnected");
+
     }
+
 
     // Connection error
     function onConnectError() {
+
       setConnected(false);
+
     }
+
 
     // New trade pull started
     function onPullStarted(result) {
+
       statusRequestId.current++;
 
       setJob(result);
 
       console.log("Pull started:", result);
+
     }
+
 
     // New records successfully stored
     function onTradesUpdated(result) {
+
       statusRequestId.current++;
 
       setJob(result);
@@ -199,11 +260,15 @@ function App() {
 
       console.log("Trades updated:", result);
 
-      // Automatically retrieve updated records
+      // Retrieve updated records.
+      // The updated lastTimestamp also triggers
+      // automatic Advanced Dashboard updates.
       loadTrades(1);
+
     }
 
-    // Register event listeners
+
+    // Register Socket.IO event listeners
     socket.on("connect", onConnect);
 
     socket.on("disconnect", onDisconnect);
@@ -214,15 +279,20 @@ function App() {
 
     socket.on("trades:updated", onTradesUpdated);
 
+
     // Retrieve existing records immediately
     loadTrades(1);
+
     loadStatus();
 
-    // Establish Socket.IO connection
+
+    // Establish shared Socket.IO connection
     socket.connect();
 
-    // Cleanup
+
+    // Cleanup event listeners
     return () => {
+
       socket.off("connect", onConnect);
 
       socket.off("disconnect", onDisconnect);
@@ -236,20 +306,37 @@ function App() {
       socket.disconnect();
 
       invalidateRequests();
+
     };
+
   }, [loadTrades, loadStatus, invalidateRequests]);
+
 
   // ----------------------------------
   // Render the application
   // ----------------------------------
 
   return (
+
     <div className="app">
+
+      {/* Shared header */}
+
       <Header connected={connected} />
 
-      <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      {/* Dashboard navigation */}
+
+      <Navigation
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+      />
+
+
+      {/* Dashboard content */}
 
       {activeTab === "core" ? (
+
         <CoreDashboard
           data={data}
           job={job}
@@ -261,13 +348,25 @@ function App() {
           onPageChange={handlePageChange}
           onRefresh={handleRefresh}
         />
+
       ) : (
-        <AdvancedDashboard />
+
+        <AdvancedDashboard
+          lastTimestamp={data.lastTimestamp}
+          connected={connected}
+        />
+
       )}
 
+
+      {/* Shared footer */}
+
       <Footer />
+
     </div>
+
   );
+
 }
 
 export default App;

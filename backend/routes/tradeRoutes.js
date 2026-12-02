@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 
 const Trade = require("../models/Trade");
 const SyncState = require("../models/SyncState");
+const buildTradeFilter = require("../utils/tradeFilters");
 
 const {
     fetchNewTrades,
@@ -67,13 +68,10 @@ router.get("/trades", async (req, res) => {
         }
 
         // Only display successfully synchronized records
-        const filter = {
-
-            timestamp: {
-                $lte: state.lastTimestamp
-            }
-
-        };
+        const filter = buildTradeFilter(
+            req.query,
+            state.lastTimestamp
+        );
 
         const trades = await Trade.find(filter)
 
@@ -105,12 +103,17 @@ router.get("/trades", async (req, res) => {
 
     } catch (error) {
 
-        console.error(error.message);
+    console.error(error.message);
 
-        res.status(500).json({
-            message: "Unable to retrieve trades"
-        });
-    }
+    res.status(error.statusCode || 500).json({
+
+        message: error.statusCode === 400
+            ? error.message
+            : "Unable to retrieve trades"
+
+    });
+
+}
 });
 
 

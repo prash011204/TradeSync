@@ -794,3 +794,218 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ========================================
+   ADVANCED DASHBOARD - FILTERS
+======================================== */
+
+.analytics-filter-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #142b45;
+    margin-bottom: 22px;
+}
+
+.filter-heading h3 {
+    font-size: 18px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter-field span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.filter-field input,
+.filter-field select,
+.chart-heading select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus,
+.chart-heading select:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #315c85;
+}
+
+.custom-date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.filter-error {
+    color: #b91c1c;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+
+/* ========================================
+   ANALYTICS SUMMARY CARDS
+======================================== */
+
+.analytics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.analytics-card h2 {
+    font-size: clamp(20px, 2vw, 28px);
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ANALYTICS CHARTS
+======================================== */
+
+.analytics-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.chart-heading h3 {
+    font-size: 18px;
+    color: #142b45;
+}
+
+.chart-heading p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.chart-heading select {
+    width: auto;
+    max-width: 150px;
+}
+
+.empty-chart {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   ANALYTICS LOADING
+======================================== */
+
+.analytics-loading {
+    min-height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   RESPONSIVE ANALYTICS DASHBOARD
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .filter-grid,
+    .custom-date-grid,
+    .analytics-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-filter-panel,
+    .chart-card {
+        padding: 18px;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .filter-actions button {
+        flex: 1;
+    }
+
+    .chart-heading {
+        flex-wrap: wrap;
+    }
+
+}
