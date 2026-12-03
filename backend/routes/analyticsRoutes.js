@@ -401,10 +401,9 @@ router.get("/symbols", async (req, res) => {
 
 
 
-// ==========================================
 // 4. AVAILABLE FILTER OPTIONS
 // GET /api/analytics/filters
-// ==========================================
+
 
 router.get("/filters", async (req, res) => {
 
